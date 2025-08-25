@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Texto Centrado con Música</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: url("fondo.jpg") no-repeat center center;
+      background-size: contain; 
+      background-color: black;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-family: 'Courier New', monospace;
+      text-align: center;
+      gap: 20px;
+    }
+
+    #texto {
+      font-size: 3rem;
+      background: rgba(0,0,0,0.5);
+      padding: 20px 40px;
+      border-radius: 15px;
+    }
+
+    #startBtn {
+      background: rgba(0,0,0,0.7);
+      color: white;
+      font-size: 1.5rem;
+      padding: 15px 30px;
+      border: 2px solid white;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #startBtn:hover {
+      background: white;
+      color: black;
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="song" src="musica.mp3" preload="auto"></audio>
+  <div id="texto">¿Y que mas puedo yo pedirte?</div>
+  <button id="startBtn">▶ Reproducir Música</button>
+
+  <script>
+    const song = document.getElementById("song");
+    const startBtn = document.getElementById("startBtn");
+
+    startBtn.addEventListener("click", () => {
+      song.play(); // Reproduce la música
+      startBtn.style.display = "none"; // Oculta el botón
+    });
+  </script>
+
+</body>
+</html>
